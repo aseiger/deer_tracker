@@ -2,16 +2,20 @@
 Ollama service for AI-powered deer tracking analysis using Qwen3
 """
 import ollama
+import logging
 from django.conf import settings
+
+logger = logging.getLogger(__name__)
 
 
 class OllamaService:
     """Service class for interacting with Ollama and Qwen3 model"""
     
-    def __init__(self, host=None, model=None):
+    def __init__(self, host=None, model=None, timeout=30):
         self.host = host or getattr(settings, 'OLLAMA_HOST', 'http://localhost:11434')
         self.model = model or getattr(settings, 'OLLAMA_MODEL', 'qwen3:latest')
-        self.client = ollama.Client(host=self.host)
+        self.timeout = timeout
+        self.client = ollama.Client(host=self.host, timeout=self.timeout)
     
     def analyze_sighting(self, location, description, gender, estimated_age, notes):
         """
@@ -25,7 +29,7 @@ class OllamaService:
             notes: Additional notes
             
         Returns:
-            str: AI-generated analysis
+            str: AI-generated analysis, or an error message if analysis fails
         """
         prompt = f"""You are a wildlife expert analyzing a deer sighting. Based on the following information, provide a brief analysis:
 
@@ -55,13 +59,20 @@ Keep the analysis concise and informative."""
             )
             return response['message']['content']
         except Exception as e:
-            return f"Error analyzing sighting: {str(e)}"
+            logger.error(f"Ollama analysis failed: {str(e)}")
+            return "AI analysis is currently unavailable. Please ensure Ollama is running and the Qwen3 model is installed."
     
     def check_connection(self):
-        """Check if Ollama is available and the model is accessible"""
+        """
+        Check if Ollama is available and the model is accessible
+        
+        Returns:
+            tuple: (bool: is_connected, str: status_message)
+        """
         try:
             models = self.client.list()
             model_names = [m['name'] for m in models.get('models', [])]
             return True, f"Connected. Available models: {', '.join(model_names)}"
         except Exception as e:
-            return False, f"Connection failed: {str(e)}"
+            logger.warning(f"Ollama connection check failed: {str(e)}")
+            return False, "Unable to connect to Ollama. Please check that Ollama is installed and running."
