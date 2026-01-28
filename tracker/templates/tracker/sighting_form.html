@@ -1,0 +1,82 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}{{ title }} - Deer Tracker{% endblock %}
+
+{% block content %}
+<h2>{{ title }}</h2>
+
+<form method="post" style="max-width: 600px;">
+    {% csrf_token %}
+    
+    <div style="margin-bottom: 20px;">
+        <label for="{{ form.location.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: 500;">
+            Location *
+        </label>
+        {{ form.location }}
+        {% if form.location.errors %}
+        <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.location.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label for="{{ form.gender.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: 500;">
+            Gender *
+        </label>
+        {{ form.gender }}
+        {% if form.gender.errors %}
+        <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.gender.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label for="{{ form.estimated_age.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: 500;">
+            Estimated Age
+        </label>
+        {{ form.estimated_age }}
+        {% if form.estimated_age.errors %}
+        <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.estimated_age.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label for="{{ form.description.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: 500;">
+            Description *
+        </label>
+        {{ form.description }}
+        {% if form.description.errors %}
+        <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.description.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-bottom: 20px;">
+        <label for="{{ form.notes.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: 500;">
+            Additional Notes
+        </label>
+        {{ form.notes }}
+        {% if form.notes.errors %}
+        <div style="color: #dc3545; font-size: 0.9em; margin-top: 5px;">{{ form.notes.errors }}</div>
+        {% endif %}
+    </div>
+    
+    <div style="margin-top: 30px;">
+        <button type="submit" class="btn">Submit & Get AI Analysis</button>
+        <a href="{% url 'index' %}" style="margin-left: 15px; color: #666; text-decoration: none;">Cancel</a>
+    </div>
+</form>
+
+<style>
+    input[type="text"], select, textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        font-size: 1em;
+        font-family: inherit;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+</style>
+{% endblock %}

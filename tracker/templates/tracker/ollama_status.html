@@ -1,0 +1,40 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Ollama Status - Deer Tracker{% endblock %}
+
+{% block content %}
+<h2>Ollama AI Status</h2>
+
+<div style="margin: 30px 0; padding: 20px; border-radius: 8px; {% if is_connected %}background: #d4edda; border: 1px solid #c3e6cb;{% else %}background: #f8d7da; border: 1px solid #f5c6cb;{% endif %}">
+    <h3>Connection Status: {% if is_connected %}✅ Connected{% else %}❌ Disconnected{% endif %}</h3>
+    <p style="margin-top: 10px;">{{ message }}</p>
+</div>
+
+<div style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+    <h3>About Ollama Integration</h3>
+    <p>This application uses Ollama with the Qwen3 model to provide AI-powered analysis of deer sightings.</p>
+    
+    <h4 style="margin-top: 20px;">Setup Instructions:</h4>
+    <ol style="line-height: 2;">
+        <li>Install Ollama from <a href="https://ollama.ai" target="_blank" style="color: #667eea;">https://ollama.ai</a></li>
+        <li>Pull the Qwen3 model: <code style="background: #e0e0e0; padding: 2px 6px; border-radius: 3px;">ollama pull qwen3</code></li>
+        <li>Start the Ollama service (it runs on port 11434 by default)</li>
+        <li>Refresh this page to check the connection status</li>
+    </ol>
+    
+    <h4 style="margin-top: 20px;">Configuration:</h4>
+    <p>The application is configured to use:</p>
+    <ul style="line-height: 2;">
+        <li><strong>Host:</strong> http://localhost:11434</li>
+        <li><strong>Model:</strong> qwen3:latest</li>
+    </ul>
+    <p style="margin-top: 10px; color: #666; font-size: 0.9em;">
+        You can modify these settings in the Django settings file if needed.
+    </p>
+</div>
+
+<div style="margin-top: 30px;">
+    <a href="{% url 'index' %}" class="btn">Back to Home</a>
+    <a href="{% url 'ollama_status' %}" class="btn" style="margin-left: 10px;">Refresh Status</a>
+</div>
+{% endblock %}

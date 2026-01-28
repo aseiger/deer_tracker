@@ -1,0 +1,40 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}All Sightings - Deer Tracker{% endblock %}
+
+{% block content %}
+<h2>All Deer Sightings</h2>
+
+<div style="margin: 20px 0;">
+    <a href="{% url 'sighting_create' %}" class="btn">Record New Sighting</a>
+</div>
+
+{% if sightings %}
+<table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+    <thead>
+        <tr style="background: #667eea; color: white;">
+            <th style="padding: 12px; text-align: left;">Date & Time</th>
+            <th style="padding: 12px; text-align: left;">Location</th>
+            <th style="padding: 12px; text-align: left;">Gender</th>
+            <th style="padding: 12px; text-align: left;">Age</th>
+            <th style="padding: 12px; text-align: left;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sighting in sightings %}
+        <tr style="border-bottom: 1px solid #ddd;">
+            <td style="padding: 12px;">{{ sighting.date_time|date:"Y-m-d H:i" }}</td>
+            <td style="padding: 12px;">{{ sighting.location }}</td>
+            <td style="padding: 12px;">{{ sighting.get_gender_display }}</td>
+            <td style="padding: 12px;">{{ sighting.estimated_age|default:"N/A" }}</td>
+            <td style="padding: 12px;">
+                <a href="{% url 'sighting_detail' sighting.pk %}" style="color: #667eea; text-decoration: none;">View</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No sightings recorded yet. <a href="{% url 'sighting_create' %}">Add your first sighting!</a></p>
+{% endif %}
+{% endblock %}

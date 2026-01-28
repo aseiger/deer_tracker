@@ -1,0 +1,35 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Home - Deer Tracker{% endblock %}
+
+{% block content %}
+<h2>Welcome to Deer Tracker</h2>
+<p>Track and analyze deer sightings using AI-powered insights from Ollama and Qwen3.</p>
+
+<div style="margin: 30px 0;">
+    <a href="{% url 'sighting_create' %}" class="btn">Record New Sighting</a>
+</div>
+
+<h3>Recent Sightings</h3>
+{% if sightings %}
+<div style="display: grid; gap: 20px; margin-top: 20px;">
+    {% for sighting in sightings %}
+    <div style="border: 1px solid #ddd; padding: 20px; border-radius: 8px; background: #f9f9f9;">
+        <h4><a href="{% url 'sighting_detail' sighting.pk %}" style="color: #667eea; text-decoration: none;">
+            Sighting at {{ sighting.location }}
+        </a></h4>
+        <p style="color: #666; font-size: 0.9em;">{{ sighting.date_time|date:"F d, Y H:i" }}</p>
+        <p><strong>Gender:</strong> {{ sighting.get_gender_display }}</p>
+        <p>{{ sighting.description|truncatewords:20 }}</p>
+        <a href="{% url 'sighting_detail' sighting.pk %}" style="color: #667eea; text-decoration: none;">View Details →</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>No sightings recorded yet. <a href="{% url 'sighting_create' %}">Add your first sighting!</a></p>
+{% endif %}
+
+<div style="margin-top: 30px;">
+    <a href="{% url 'sighting_list' %}">View All Sightings →</a>
+</div>
+{% endblock %}
